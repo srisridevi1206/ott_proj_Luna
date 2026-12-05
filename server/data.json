@@ -1,0 +1,23 @@
+{
+  "users": [
+    {
+      "id": "1fcc0a7a-8f24-4a59-a316-f2efb6254eb3",
+      "name": "Persistence Test",
+      "email": "persist@luma.test",
+      "verified": false,
+      "profiles": [
+        {
+          "id": 1,
+          "name": "Persistence Test",
+          "kids": false
+        }
+      ],
+      "admin": false,
+      "passwordHash": {
+        "salt": "bacb4d4cebc2c2b637789117206208c8",
+        "hash": "50097d232e59426e4b5847c1aae9c855a7687cd90f4082a6380e3a0238105ff9640d85ddd07a521fe4af64bc1353fcc2d055fa0cb983a0acfad00a1c99e9b6cc"
+      }
+    }
+  ],
+  "subscriptions": []
+}

@@ -1,0 +1,5 @@
+cd "C:\Users\Hp\OneDrive\Desktop\ott_luna_v2"
+npm install
+npm run dev
+
+You only need npm install the first time (or after dependencies change). Open http://localhost:5173. Press Ctrl+C in the terminal to stop the app.
