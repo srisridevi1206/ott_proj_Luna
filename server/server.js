@@ -20,6 +20,7 @@ const sessions = new Map();
 const subscriptions = new Map();
 
 function readStore() {
+  if (process.env.VERCEL) return;
   if (!fs.existsSync(dataFile)) return;
   try {
     const stored = JSON.parse(fs.readFileSync(dataFile, "utf8"));
@@ -31,10 +32,15 @@ function readStore() {
 }
 
 function writeStore() {
+  if (process.env.VERCEL) return;
   fs.writeFileSync(dataFile, JSON.stringify({
     users: [...users.values()],
     subscriptions: [...subscriptions.entries()],
   }, null, 2));
+}
+
+if (process.env.VERCEL) {
+  console.warn("Vercel demo storage is in-memory only; use a database for persistent accounts.");
 }
 
 function passwordHash(password) {
@@ -129,11 +135,19 @@ app.post("/api/notifications/email", async (req, res) => {
   }
 });
 
+app.use("/api", (_req, res) => {
+  res.status(404).json({ success: false, error: "API endpoint not found" });
+});
+
 app.use(express.static(path.resolve(__dirname, "../dist")));
 app.get("*", (_req, res) => {
   res.sendFile(path.resolve(__dirname, "../dist/index.html"));
 });
 
-app.listen(port, () => {
-  console.log(`Luma API listening on http://localhost:${port}`);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  app.listen(port, () => {
+    console.log(`Luma API listening on http://localhost:${port}`);
+  });
+}
+
+export default app;

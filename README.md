@@ -51,20 +51,8 @@ RAZORPAY_KEY_ID=rzp_test_your_key_id
 
 The EmailJS template should accept `to_email`, `subject`, `message`, and `from_name`.
 
-## Internet deployment
+## Deploy to Vercel
 
-Build the client and start the single Express server:
+Import this GitHub repository as a new project in Vercel and keep the project root as the root directory. Vercel builds the Vite frontend and routes `/api/*` requests to the Express API.
 
-```bash
-npm install
-npm run build
-npm start
-```
-
-Deploy the project to a Node-compatible host, set `PORT` from the host environment, and provide the `RAZORPAY_KEY_ID` test key. The Express server serves both the API and the Vite build.
-
-## GitHub Pages
-
-Pushing to `main` builds and deploys the static frontend to GitHub Pages. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The project site will be available at `https://srisridevi1206.github.io/ott_proj_Luna/` after the workflow completes.
-
-GitHub Pages does not run the Express API. The browsing experience is static, but sign-in, registration, email, and payment API features require deploying `server/` to a Node-compatible host and configuring the frontend to use that API.
+Add the optional EmailJS and Razorpay values from the section above in the Vercel project's environment variables, then redeploy. The demo account and subscription stores run in memory on Vercel and are not persistent; use a database before relying on real accounts.
