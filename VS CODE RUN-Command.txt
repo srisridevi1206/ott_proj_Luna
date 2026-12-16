@@ -1,4 +1,4 @@
-cd "C:\Users\Hp\OneDrive\Desktop\ott_luna_v2"
+cd "C:\Users\Hp\OneDrive\Desktop\ott_luna_v2\ott_proj_Luna"
 npm install
 npm run dev
 

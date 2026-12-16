@@ -62,3 +62,9 @@ npm start
 ```
 
 Deploy the project to a Node-compatible host, set `PORT` from the host environment, and provide the `RAZORPAY_KEY_ID` test key. The Express server serves both the API and the Vite build.
+
+## GitHub Pages
+
+Pushing to `main` builds and deploys the static frontend to GitHub Pages. In the repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The project site will be available at `https://srisridevi1206.github.io/ott_proj_Luna/` after the workflow completes.
+
+GitHub Pages does not run the Express API. The browsing experience is static, but sign-in, registration, email, and payment API features require deploying `server/` to a Node-compatible host and configuring the frontend to use that API.
